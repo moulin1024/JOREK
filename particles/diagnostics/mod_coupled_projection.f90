@@ -713,8 +713,8 @@ subroutine my_fft(in_fft,out_fft,n)
 
   call RFT2(tmp_fft,n,1)
 
-  do i=1,n
-    out_fft(i) = cmplx(tmp_fft(2*i-1),tmp_fft(2*i))
+  do i=1,n/2+1
+    out_fft(i) = cmplx(tmp_fft(2*i-1),tmp_fft(2*i),kind=8)
   enddo
 
   return

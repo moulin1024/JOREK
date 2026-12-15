@@ -515,18 +515,18 @@ subroutine taylor_psi_from_eqdsk_grid(nr_eqdsk, nz_eqdsk, xx, yy, psirz, R_find,
   call get_psi_from_eqdsk_grid_point(nr_eqdsk, nz_eqdsk, xx, yy, psirz, i_save-1, j_save  , psi4, psi_R4, psi_Z4, psi_RR4, psi_ZZ4, psi_RZ4)
   
   ! --- Average of 2nd order Taylor expansions from the 4 sides (safer for poor resolution eqdsk)
-  psi =       0.25 * (psi1 + (R_find-xx(i_save-1))   *psi_R1      + (Z_find-yy(j_save-1))   *psi_Z1  &
-                       + 0.5*(R_find-xx(i_save-1))**2*psi_RR1 + 0.5*(Z_find-yy(j_save-1))**2*psi_ZZ1 &
-                       + 0.5*(R_find-xx(i_save-1))*(Z_find-yy(j_save-1))*psi_RZ1)
-  psi = psi + 0.25 * (psi2 + (R_find-xx(i_save  ))   *psi_R2      + (Z_find-yy(j_save-1))   *psi_Z2  &
-                       + 0.5*(R_find-xx(i_save  ))**2*psi_RR2 + 0.5*(Z_find-yy(j_save-1))**2*psi_ZZ2 &
-                       + 0.5*(R_find-xx(i_save  ))*(Z_find-yy(j_save-1))*psi_RZ2)
-  psi = psi + 0.25 * (psi3 + (R_find-xx(i_save  ))   *psi_R3      + (Z_find-yy(j_save  ))   *psi_Z3  &
-                       + 0.5*(R_find-xx(i_save  ))**2*psi_RR3 + 0.5*(Z_find-yy(j_save  ))**2*psi_ZZ3 &
-                       + 0.5*(R_find-xx(i_save  ))*(Z_find-yy(j_save  ))*psi_RZ3)
-  psi = psi + 0.25 * (psi4 + (R_find-xx(i_save-1))   *psi_R4      + (Z_find-yy(j_save  ))   *psi_Z4  &
-                       + 0.5*(R_find-xx(i_save-1))**2*psi_RR4 + 0.5*(Z_find-yy(j_save  ))**2*psi_ZZ4 &
-                       + 0.5*(R_find-xx(i_save-1))*(Z_find-yy(j_save  ))*psi_RZ4)
+  psi =       0.25d0 * (psi1 + (R_find-xx(i_save-1))   *psi_R1      + (Z_find-yy(j_save-1))   *psi_Z1  &
+                       + 0.5d0*(R_find-xx(i_save-1))**2*psi_RR1 + 0.5d0*(Z_find-yy(j_save-1))**2*psi_ZZ1 &
+                       + (R_find-xx(i_save-1))*(Z_find-yy(j_save-1))*psi_RZ1)
+  psi = psi + 0.25d0 * (psi2 + (R_find-xx(i_save  ))   *psi_R2      + (Z_find-yy(j_save-1))   *psi_Z2  &
+                       + 0.5d0*(R_find-xx(i_save  ))**2*psi_RR2 + 0.5d0*(Z_find-yy(j_save-1))**2*psi_ZZ2 &
+                       + (R_find-xx(i_save  ))*(Z_find-yy(j_save-1))*psi_RZ2)
+  psi = psi + 0.25d0 * (psi3 + (R_find-xx(i_save  ))   *psi_R3      + (Z_find-yy(j_save  ))   *psi_Z3  &
+                       + 0.5d0*(R_find-xx(i_save  ))**2*psi_RR3 + 0.5d0*(Z_find-yy(j_save  ))**2*psi_ZZ3 &
+                       + (R_find-xx(i_save  ))*(Z_find-yy(j_save  ))*psi_RZ3)
+  psi = psi + 0.25d0 * (psi4 + (R_find-xx(i_save-1))   *psi_R4      + (Z_find-yy(j_save  ))   *psi_Z4  &
+                       + 0.5d0*(R_find-xx(i_save-1))**2*psi_RR4 + 0.5d0*(Z_find-yy(j_save  ))**2*psi_ZZ4 &
+                       + (R_find-xx(i_save-1))*(Z_find-yy(j_save  ))*psi_RZ4)
   
   return
 
@@ -621,38 +621,22 @@ subroutine get_psi_from_eqdsk_grid_point(nr_eqdsk, nz_eqdsk, xx, yy, psirz, iR, 
   endif
   
   ! --- psi_RZ
-  if     ( (iR .eq. 1       ) .and. (iZ .eq. 1       ) ) then
-    psi_RZ = (psirz(iR+1,iZ+1) - psirz(iR,  iZ)) / (xx(iR+1) - xx(iR  )) / (yy(iZ+1) - yy(iZ  ))
-  elseif ( (iR .eq. nr_eqdsk) .and. (iZ .eq. 1       ) ) then
-    psi_RZ = (psirz(iR-1,iZ+1) - psirz(iR,  iZ)) / (xx(iR-1) - xx(iR  )) / (yy(iZ+1) - yy(iZ  ))
-  elseif ( (iR .eq. 1       ) .and. (iZ .eq. nz_eqdsk) ) then
-    psi_RZ = (psirz(iR+1,iZ-1) - psirz(iR,  iZ)) / (xx(iR+1) - xx(iR  )) / (yy(iZ-1) - yy(iZ  ))
-  elseif ( (iR .eq. nr_eqdsk) .and. (iZ .eq. nz_eqdsk) ) then
-    psi_RZ = (psirz(iR-1,iZ-1) - psirz(iR,  iZ)) / (xx(iR-1) - xx(iR  )) / (yy(iZ-1) - yy(iZ  ))
+  if (iR .eq. 1) then
+    call get_dpsi_dZ_from_eqdsk_grid_point(nr_eqdsk, nz_eqdsk, xx, yy, psirz, iR+1, iZ, deriv_right)
+    call get_dpsi_dZ_from_eqdsk_grid_point(nr_eqdsk, nz_eqdsk, xx, yy, psirz, iR  , iZ, deriv_left)
+    psi_RZ = (deriv_right - deriv_left) / (xx(iR+1) - xx(iR  ))
+  elseif (iR .eq. nr_eqdsk) then
+    call get_dpsi_dZ_from_eqdsk_grid_point(nr_eqdsk, nz_eqdsk, xx, yy, psirz, iR  , iZ, deriv_right)
+    call get_dpsi_dZ_from_eqdsk_grid_point(nr_eqdsk, nz_eqdsk, xx, yy, psirz, iR-1, iZ, deriv_left)
+    psi_RZ = (deriv_right - deriv_left) / (xx(iR  ) - xx(iR-1))
   else
-    if     (iR .eq. 1       ) then
-      deriv_left  = (psirz(iR+1,iZ-1) - psirz(iR,  iZ)) / (xx(iR+1) - xx(iR  )) / (yy(iZ-1) - yy(iZ  ))
-      deriv_right = (psirz(iR+1,iZ+1) - psirz(iR,  iZ)) / (xx(iR+1) - xx(iR  )) / (yy(iZ+1) - yy(iZ  ))
-      psi_RZ = 0.5 * (deriv_left + deriv_right)
-    elseif (iR .eq. nr_eqdsk) then
-      deriv_left  = (psirz(iR-1,iZ-1) - psirz(iR,  iZ)) / (xx(iR-1) - xx(iR  )) / (yy(iZ-1) - yy(iZ  ))
-      deriv_right = (psirz(iR-1,iZ+1) - psirz(iR,  iZ)) / (xx(iR-1) - xx(iR  )) / (yy(iZ+1) - yy(iZ  ))
-      psi_RZ = 0.5 * (deriv_left + deriv_right)
-    elseif (iZ .eq. 1       ) then
-      deriv_left  = (psirz(iR-1,iZ+1) - psirz(iR,  iZ)) / (xx(iR-1) - xx(iR  )) / (yy(iZ+1) - yy(iZ  ))
-      deriv_right = (psirz(iR+1,iZ+1) - psirz(iR,  iZ)) / (xx(iR+1) - xx(iR  )) / (yy(iZ+1) - yy(iZ  ))
-      psi_RZ = 0.5 * (deriv_left + deriv_right)
-    elseif (iZ .eq. nz_eqdsk) then
-      deriv_left  = (psirz(iR-1,iZ-1) - psirz(iR,  iZ)) / (xx(iR-1) - xx(iR  )) / (yy(iZ-1) - yy(iZ  ))
-      deriv_right = (psirz(iR+1,iZ-1) - psirz(iR,  iZ)) / (xx(iR+1) - xx(iR  )) / (yy(iZ-1) - yy(iZ  ))
-      psi_RZ = 0.5 * (deriv_left + deriv_right)
-    else
-      deriv_left   = (psirz(iR-1,iZ-1) - psirz(iR,  iZ)) / (xx(iR-1) - xx(iR  )) / (yy(iZ-1) - yy(iZ  ))
-      deriv_right  = (psirz(iR+1,iZ-1) - psirz(iR,  iZ)) / (xx(iR+1) - xx(iR  )) / (yy(iZ-1) - yy(iZ  ))
-      deriv_left2  = (psirz(iR-1,iZ+1) - psirz(iR,  iZ)) / (xx(iR-1) - xx(iR  )) / (yy(iZ+1) - yy(iZ  ))
-      deriv_right2 = (psirz(iR+1,iZ+1) - psirz(iR,  iZ)) / (xx(iR+1) - xx(iR  )) / (yy(iZ+1) - yy(iZ  ))
-      psi_RZ = 0.25 * (deriv_left + deriv_right + deriv_left2 + deriv_right2)
-    endif
+    call get_dpsi_dZ_from_eqdsk_grid_point(nr_eqdsk, nz_eqdsk, xx, yy, psirz, iR+1, iZ, deriv_right)
+    call get_dpsi_dZ_from_eqdsk_grid_point(nr_eqdsk, nz_eqdsk, xx, yy, psirz, iR  , iZ, deriv_left)
+    deriv_right2 = (deriv_right - deriv_left) / (xx(iR+1) - xx(iR  ))
+    call get_dpsi_dZ_from_eqdsk_grid_point(nr_eqdsk, nz_eqdsk, xx, yy, psirz, iR  , iZ, deriv_right)
+    call get_dpsi_dZ_from_eqdsk_grid_point(nr_eqdsk, nz_eqdsk, xx, yy, psirz, iR-1, iZ, deriv_left)
+    deriv_left2  = (deriv_right - deriv_left) / (xx(iR  ) - xx(iR-1))
+    psi_RZ = 0.5d0 * (deriv_left2 + deriv_right2)
   endif
   
   

@@ -1022,7 +1022,7 @@ module vacuum_response
           ! Matrix -matrix multiplications
     
           glob_index_j = (i-1)*mat2%step
-          glob_index_i = my_id*mat2%step
+          glob_index_i = my_id*mat1%step
           do z = 1, size(mat1%loc_mat,1)
             do k = 1, size(tmp,2)
     

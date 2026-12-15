@@ -15,6 +15,7 @@ subroutine run_fruit_quicksort
   write(*,'(/A)') "  ... setting-up: quicksort "
   write(*,'(/A)') "  ... running: quicksort "
   call run_test_case(test_quicksort_1,'test_quicksort_1')
+  call run_test_case(test_quicksort_2,'test_quicksort_2')
   call run_test_case(test_quicksort_array,'test_quicksort_array')
   write(*,'(/A)') "  ... tearing-down: quicksort"
 end subroutine run_fruit_quicksort
@@ -28,6 +29,31 @@ subroutine test_quicksort_1()
   call assert_equals(test_value,sample(1),&
   'Error quicksort 1 test: incorrect value for sorted array!')
 end subroutine test_quicksort_1
+
+subroutine test_quicksort_2()
+  use mod_quicksort, only: quicksort
+  implicit none
+  real*8, dimension(2) :: sample_rev, sample_sorted, sample_eq
+  real*8, dimension(0) :: sample_empty
+
+  sample_rev = [2.d0, 1.d0]
+  call quicksort(sample_rev)
+  call assert_equals(1.d0, sample_rev(1), 'Error quicksort 2 test (reversed): first element mismatch!')
+  call assert_equals(2.d0, sample_rev(2), 'Error quicksort 2 test (reversed): second element mismatch!')
+
+  sample_sorted = [1.d0, 2.d0]
+  call quicksort(sample_sorted)
+  call assert_equals(1.d0, sample_sorted(1), 'Error quicksort 2 test (sorted): first element mismatch!')
+  call assert_equals(2.d0, sample_sorted(2), 'Error quicksort 2 test (sorted): second element mismatch!')
+
+  sample_eq = [3.d0, 3.d0]
+  call quicksort(sample_eq)
+  call assert_equals(3.d0, sample_eq(1), 'Error quicksort 2 test (equal): first element mismatch!')
+  call assert_equals(3.d0, sample_eq(2), 'Error quicksort 2 test (equal): second element mismatch!')
+
+  call quicksort(sample_empty)
+  call assert_equals(0, size(sample_empty), 'Error quicksort 0 test: empty array size changed!')
+end subroutine test_quicksort_2
 
 subroutine test_quicksort_array()
   use mod_quicksort, only: quicksort

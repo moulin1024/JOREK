@@ -9,7 +9,7 @@ pure subroutine quicksort(a)
   integer :: i, j
   i = lbound(a,1)
   j = ubound(a,1)
-  if (j - i .gt. 1) then ! we don't need to sort a 1 or 0-element array
+  if (j .gt. i) then ! we don't need to sort a 1 or 0-element array
     call quicksort_sub(a, i, j)
   end if
 end subroutine quicksort

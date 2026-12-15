@@ -43,7 +43,15 @@ subroutine test_l2d_interp_linear
   x = 0.0d0; y = 0.0d0
   ! extrapolation is no longer implemented
   call assert_equals(L2Dinterp(tx,ty,f,x,y), min(max(x,minval(tx)),maxval(tx))*ax +&
-  + min(max(x,minval(ty)),maxval(ty))*ay, tolerance, "Outside domain")
+  + min(max(y,minval(ty)),maxval(ty))*ay, tolerance, "Outside domain")
+
+  ! Asymmetric out-of-domain clamping (y above maxval(ty), x inside)
+  x = 1.5d0; y = 10.0d0
+  call assert_equals(L2Dinterp(tx,ty,f,x,y), x*ax + maxval(ty)*ay, tolerance, "Outside domain y > maxval")
+
+  ! Asymmetric out-of-domain clamping (x below minval(tx), y inside)
+  x = -5.0d0; y = 2.5d0
+  call assert_equals(L2Dinterp(tx,ty,f,x,y), minval(tx)*ax + y*ay, tolerance, "Outside domain x < minval")
 
   ! On one of the nodes
   x = 1.5d0; y = 2.0d0

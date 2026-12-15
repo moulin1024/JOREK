@@ -89,7 +89,7 @@ if (xx .ge. tx(ix1)) ix2 = ix1 + 1 ! find other index
 if (xx .lt. tx(ix1)) ix2 = ix1 - 1
 if (ix2 .gt. size(tx)) ix2 = size(tx) - 1 ! if it does not exist, extrapolate
 if (ix2 .lt. 1       ) ix2 = 2
-iy1 = minloc(abs(ty - y), dim=1)
+iy1 = minloc(abs(ty - yy), dim=1)
 if (yy .ge. ty(iy1)) iy2 = iy1 + 1
 if (yy .lt. ty(iy1)) iy2 = iy1 - 1
 if (iy2 .gt. size(ty)) iy2 = size(ty) - 1

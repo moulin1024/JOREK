@@ -968,9 +968,9 @@ mesh_1,mesh_2,matrix) result(f)
   call find_point_segment(pos_2,dim_2,mesh_2,id_2,nodes_2,mesh_2(1).lt.mesh_2(2))
   !> compute bilinear interpolation
   f = (matrix(id_1(1),id_2(1))*(nodes_1(2)-pos_1)*(nodes_2(2)-pos_2) + &
-      matrix(id_1(1),id_2(2))*(pos_1-nodes_1(1))*(nodes_2(2)-pos_2) + &
+      matrix(id_1(2),id_2(1))*(pos_1-nodes_1(1))*(nodes_2(2)-pos_2) + &
       matrix(id_1(2),id_2(2))*(pos_1-nodes_1(1))*(pos_2-nodes_2(1)) + &
-      matrix(id_1(2),id_2(1))*(nodes_1(2)-pos_1)*(pos_2-nodes_2(1)))/&
+      matrix(id_1(1),id_2(2))*(nodes_1(2)-pos_1)*(pos_2-nodes_2(1)))/&
       ((nodes_1(2)-nodes_1(1))*(nodes_2(2)-nodes_2(1)))
 end function bilinear_interp_cartesian
 
